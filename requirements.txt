@@ -1,6 +1,6 @@
-fastapi==0.115.12
-uvicorn[standard]==0.34.0
+fastapi
+uvicorn
 pandas==2.2.3
-joblib==1.4.2
-scikit-learn==1.6.1
-numpy==1.24.3
+numpy==1.26.4
+scikit-learn
+joblib
