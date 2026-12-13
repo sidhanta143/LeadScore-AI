@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LeadScore AI | Home</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #ffffff;
+            color: #17233d;
+        }
+
+        /* Navigation */
+        nav {
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            background: #ffffff;
+            border-bottom: 1px solid #3963c5;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #17233d;
+        }
+
+        .logo span {
+            color: #6958e8;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555f75;
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-btn {
+            background: #6958e8;
+            color: white;
+            padding: 11px 19px;
+            border-radius: 8px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 590px;
+            padding: 80px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-content {
+            max-width: 570px;
+        }
+
+        .tag {
+            color: #6958e8;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(42px, 5vw, 64px);
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        h1 span {
+            color: #6958e8;
+        }
+
+        .description {
+            color: #78839a;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* Buttons */
+        .primary-btn {
+            display: inline-block;
+            padding: 15px 25px;
+            background: #6958e8;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: 700;
+            box-shadow: 0 8px 20px #6958e833;
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            background: #5545d2;
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            margin-left: 15px;
+            color: #6958e8;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* Dashboard Visual Card */
+        .visual {
+            width: 430px;
+            max-width: 100%;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 22px;
+            box-shadow: 0 15px 50px #1d285015;
+            border: 1px solid #edf0f5;
+            overflow: hidden;
+        }
+
+        .visual h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .visual p {
+            color: #929bad;
+            font-size: 13px;
+        }
+
+        /* Dashboard Image */
+        .score {
+            width: 100%;
+            height: 280px;
+            margin-top: 20px;
+            padding: 12px;
+            background: #f2f0ff;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 12px;
+        }
+
+        /* Metrics Section */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 35px 10%;
+        }
+
+        .metric {
+            background: #ffffff;
+            padding: 25px;
+            text-align: center;
+            border-radius: 13px;
+            border: 1px solid #edf0f5;
+        }
+
+        .metric h2 {
+            color: #6958e8;
+            font-size: 29px;
+        }
+
+        .metric p {
+            color: #78839a;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* About Section */
+        .about {
+            text-align: center;
+            padding: 80px 10%;
+        }
+
+        .about h2 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .about p {
+            max-width: 650px;
+            margin: auto;
+            color: #78839a;
+            line-height: 1.8;
+        }
+
+        .about .primary-btn {
+            margin-top: 25px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #17233d;
+            color: #c3cada;
+            font-size: 13px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 800px) {
+            nav {
+                padding: 0 5%;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 11px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 7%;
+            }
+
+            .visual {
+                width: 100%;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .secondary-btn {
+                margin: 20px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            LeadScore <span>AI</span>
+        </div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/predictor">Predictor</a>
+            <a href="#about">About</a>
+            <a href="/predictor" class="nav-btn">Get Started →</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="tag">
+                AI POWERED LEAD ANALYTICS
+            </div>
+
+            <h1>
+                Turn Your Leads Into
+                <span>Opportunities.</span>
+            </h1>
+
+            <p class="description">
+                Predict customer conversion with machine learning.
+                LeadScore AI uses a Random Forest classification model
+                to analyze lead information and estimate conversion
+                probability, helping businesses make smarter decisions.
+            </p>
+
+            <a href="/predictor" class="primary-btn">
+                Start Prediction →
+            </a>
+
+            <a href="#about" class="secondary-btn">
+                Learn More
+            </a>
+
+        </div>
+
+        <!-- Dashboard Card -->
+        <div class="visual">
+
+            <h2>LeadScore Dashboard</h2>
+
+            <p>Machine Learning Prediction System</p>
+
+            <div class="score">
+                <img
+                    src="/static/image.png"
+                    alt="LeadScore AI Dashboard"
+                >
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Metrics Section -->
+    <section class="metrics">
+
+        <div class="metric">
+            <h2>200</h2>
+            <p>Decision Trees</p>
+        </div>
+
+        <div class="metric">
+            <h2>34</h2>
+            <p>Input Features</p>
+        </div>
+
+        <div class="metric">
+            <h2>2</h2>
+            <p>Prediction Classes</p>
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <h2>About LeadScore AI</h2>
+
+        <p>
+            LeadScore AI is a machine learning-based lead conversion
+            prediction application. It uses a trained Random Forest
+            classifier to analyze customer lead attributes and predict
+            whether a lead is likely to convert.
+        </p>
+
+        <a href="/predictor" class="primary-btn">
+            Explore Prediction System →
+        </a>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 LeadScore AI | Machine Learning Lead Prediction System
+    </footer>
+
+</body>
+</html>
