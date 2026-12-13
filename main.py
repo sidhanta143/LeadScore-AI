@@ -1,5 +1,6 @@
 
 from pathlib import Path
+
 import joblib
 import pandas as pd
 
@@ -8,42 +9,79 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+
+# -----------------------------
+# Paths
+# -----------------------------
+
 BASE_DIR = Path(__file__).resolve().parent
-STATIC_DIR = BASE_DIR / "static"
+
+STATIC_DIR = BASE_DIR / "lead_scoring_wevapp" / "static"
 MODEL_PATH = BASE_DIR / "lead_scoring_model.pkl"
 
+
+# -----------------------------
 # Check required files
+# -----------------------------
+
 if not MODEL_PATH.exists():
     raise FileNotFoundError(f"Model not found: {MODEL_PATH}")
 
 if not STATIC_DIR.exists():
     raise FileNotFoundError(f"Static folder not found: {STATIC_DIR}")
 
-# Load ML model
+if not (STATIC_DIR / "index.html").exists():
+    raise FileNotFoundError("index.html not found inside static folder")
+
+
+# -----------------------------
+# Load ML Model
+# -----------------------------
+
 model = joblib.load(MODEL_PATH)
 
 FEATURES = list(model.feature_names_in_)
 
+
+# -----------------------------
+# FastAPI Application
+# -----------------------------
+
 app = FastAPI(
     title="LeadScore AI",
-    description="Lead conversion prediction API"
+    description="AI-powered Lead Conversion Prediction",
+    version="1.0.0"
 )
 
+
+# Serve CSS and JavaScript
 app.mount(
     "/static",
-    StaticFiles(directory=STATIC_DIR),
+    StaticFiles(directory=str(STATIC_DIR)),
     name="static"
 )
 
+
+# -----------------------------
+# Request Schema
+# -----------------------------
 
 class PredictionRequest(BaseModel):
     features: dict[str, float]
 
 
+# -----------------------------
+# Home Page
+# -----------------------------
+
 @app.get("/")
 def home():
-    return FileResponse(STATIC_DIR / "home.html")
+    return FileResponse(STATIC_DIR / "index.html")
 
+
+# -----------------------------
+# Health Check
+# -----------------------------
 
 @app.get("/api/health")
 def health():
@@ -54,16 +92,31 @@ def health():
     }
 
 
+# -----------------------------
+# Predictor Page
+# -----------------------------
+
 @app.get("/predictor")
 def predictor():
     return FileResponse(STATIC_DIR / "index.html")
 
 
+# -----------------------------
+# Prediction API
+# -----------------------------
+
 @app.post("/api/predict")
 def predict(request: PredictionRequest):
 
-    missing = [f for f in FEATURES if f not in request.features]
-    extra = [f for f in request.features if f not in FEATURES]
+    missing = [
+        feature for feature in FEATURES
+        if feature not in request.features
+    ]
+
+    extra = [
+        feature for feature in request.features
+        if feature not in FEATURES
+    ]
 
     if missing or extra:
         raise HTTPException(
@@ -76,17 +129,22 @@ def predict(request: PredictionRequest):
 
     try:
         row = {
-            f: float(request.features[f])
-            for f in FEATURES
+            feature: float(request.features[feature])
+            for feature in FEATURES
         }
 
-        X = pd.DataFrame([row], columns=FEATURES)
+        X = pd.DataFrame(
+            [row],
+            columns=FEATURES
+        )
 
         prediction = int(model.predict(X)[0])
 
         probabilities = model.predict_proba(X)[0]
 
-        classes = [int(c) for c in model.classes_]
+        classes = [
+            int(c) for c in model.classes_
+        ]
 
         probability_map = {
             str(c): float(p)
